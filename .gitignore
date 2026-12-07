@@ -1,0 +1,38 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.ipynb_checkpoints/
+
+# Virtual environments and local environment variables
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+.eggs/
+*.whl
+
+# Downloaded local models
+models/
+*.gguf
+
+# Temporary and log files
+*.log
+*.tmp
+*.part
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store

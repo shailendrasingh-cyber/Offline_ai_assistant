@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline AI Assistant</title>
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 18px;
+      color: #e8eaf0;
+      background: #15181e;
+      font: 14px "Segoe UI", sans-serif;
+    }
+    h1 { margin: 0 0 8px; font-size: 17px; }
+    p { color: #aab1be; line-height: 1.5; }
+    #status { min-height: 40px; overflow-wrap: anywhere; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      background: #6d5ef2;
+      font: inherit;
+      cursor: pointer;
+    }
+    button.secondary { background: #383b42; }
+    button:disabled { opacity: .55; cursor: default; }
+    .privacy { margin-top: 16px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Share a Chrome tab</h1>
+  <p id="status">Checking the local assistant…</p>
+  <div class="buttons">
+    <button id="share" type="button">Share this tab</button>
+    <button id="forget" class="secondary" type="button">Forget tab</button>
+    <button id="open" class="secondary" type="button">Open chat</button>
+  </div>
+  <p class="privacy">Only the tab you choose is shared. Its title, URL, and visible text are sent to the local assistant and kept in memory until detached or the app closes. The assistant reads the page but cannot click or navigate Chrome.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

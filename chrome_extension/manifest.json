@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Offline AI Assistant - Selected Tab",
+  "version": "1.0.0",
+  "description": "Share the current Chrome tab with your local Offline AI Assistant.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "action": {
+    "default_title": "Share selected tab with Offline AI Assistant",
+    "default_popup": "popup.html"
+  }
+}

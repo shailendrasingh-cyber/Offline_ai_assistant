@@ -1,0 +1,13 @@
+customtkinter
+llama-cpp-python
+faster-whisper
+sounddevice
+scipy
+pyttsx3
+mss
+pynput
+pyautogui
+pyperclip
+requests
+Pillow
+PyInstaller
