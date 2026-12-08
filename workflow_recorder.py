@@ -207,6 +207,7 @@ class WorkflowRecorder:
         temporary_path = path.with_suffix(".json.tmp")
         payload = {
             "version": 1,
+            "name": f"Routine {datetime.now().strftime('%b %d, %I:%M %p')}",
             "created_at": datetime.now(timezone.utc).isoformat(),
             "events": events,
         }
@@ -221,3 +222,57 @@ class WorkflowRecorder:
             key=lambda path: path.stat().st_mtime,
             reverse=True,
         )
+
+    def list_workflow_details(self) -> list[dict[str, Any]]:
+        details: list[dict[str, Any]] = []
+        for path in self.list_workflows():
+            folder_id = path.parent.name
+            label = folder_id
+            event_count = 0
+            created_at = ""
+            try:
+                with path.open("r", encoding="utf-8") as handle:
+                    data = json.load(handle)
+                if isinstance(data, dict):
+                    if isinstance(data.get("name"), str) and data["name"].strip():
+                        label = data["name"].strip()
+                    if isinstance(data.get("events"), list):
+                        event_count = len(data["events"])
+                    if isinstance(data.get("created_at"), str):
+                        created_at = data["created_at"]
+            except (OSError, json.JSONDecodeError):
+                pass
+            details.append({
+                "id": folder_id,
+                "name": folder_id,
+                "label": label,
+                "event_count": event_count,
+                "created_at": created_at,
+            })
+        return details
+
+    def rename_workflow(self, folder_id: str, new_name: str) -> dict[str, Any]:
+        clean = new_name.strip()
+        if not clean or len(clean) > 80:
+            raise ValueError("Enter a routine name between 1 and 80 characters.")
+        path = (self.workflows_dir / folder_id / "workflow.json").resolve()
+        if not path.is_relative_to(self.workflows_dir.resolve()) or not path.is_file():
+            raise ValueError("That recorded routine could not be found.")
+        with path.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        if not isinstance(data, dict):
+            raise RuntimeError("The selected workflow has an invalid format.")
+        data["name"] = clean
+        temp = path.with_suffix(".json.tmp")
+        with temp.open("w", encoding="utf-8") as handle:
+            json.dump(data, handle, ensure_ascii=False, indent=2)
+        temp.replace(path)
+        return {"id": folder_id, "label": clean}
+
+    def delete_workflow(self, folder_id: str) -> None:
+        import shutil
+
+        folder = (self.workflows_dir / folder_id).resolve()
+        if not folder.is_relative_to(self.workflows_dir.resolve()) or not folder.is_dir():
+            raise ValueError("That recorded routine could not be found.")
+        shutil.rmtree(folder)

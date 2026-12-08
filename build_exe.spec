@@ -4,7 +4,7 @@ from pathlib import Path
 from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs
 
 block_cipher = None
-project_dir = Path(__file__).resolve().parent
+project_dir = Path(SPECPATH).resolve()
 
 hiddenimports = [
     "customtkinter",
@@ -18,6 +18,9 @@ hiddenimports = [
     "pyttsx3.drivers.sapi5",
     "pynput.keyboard._win32",
     "pynput.mouse._win32",
+    "win32com.client",
+    "pythoncom",
+    "pywintypes",
 ]
 
 datas = collect_data_files("customtkinter") + [

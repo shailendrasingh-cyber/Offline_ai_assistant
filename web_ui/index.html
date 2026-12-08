@@ -8,129 +8,654 @@
   <style>
     :root {
       color-scheme: dark;
-      font-family: Inter, "Segoe UI", sans-serif;
-      background: #101216;
-      color: #e8eaf0;
-      font-synthesis: none;
+      --bg: #0e1117;
+      --bg-elevated: #151a23;
+      --bg-card: #1b2230;
+      --bg-hover: #232c3d;
+      --border: #2a3344;
+      --border-strong: #3b475e;
+      --text: #eef2f9;
+      --text-muted: #98a4ba;
+      --text-soft: #738099;
+      --accent: #6d63ff;
+      --accent-hover: #7f76ff;
+      --accent-soft: rgba(109, 99, 255, 0.14);
+      --green: #3ecf8e;
+      --green-soft: rgba(62, 207, 142, 0.14);
+      --amber: #f0b44c;
+      --amber-soft: rgba(240, 180, 76, 0.14);
+      --red: #f26d7d;
+      --red-soft: rgba(242, 109, 125, 0.15);
+      --radius: 14px;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; }
-    button, select, textarea, input { font: inherit; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-synthesis: none;
+    }
+    button, select, textarea, input { font: inherit; color: inherit; }
     button { cursor: pointer; }
-    .layout { display: grid; grid-template-columns: 252px 1fr; min-height: 100vh; }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
     aside {
-      background: #15181e;
-      border-right: 1px solid #292d35;
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      padding: 22px 16px;
+      padding: 20px 16px;
+      gap: 14px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
     }
-    .brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 26px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 2px 4px 8px;
+    }
     .brand-mark {
-      width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
-      background: linear-gradient(135deg, #7c6cff, #42c8a5); color: #fff; font-weight: 800;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #6d63ff, #3ecf8e);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 6px 18px rgba(109, 99, 255, 0.28);
     }
-    .brand-name { font-size: 15px; font-weight: 700; }
-    .brand-caption { color: #9299a8; font-size: 12px; margin-top: 3px; }
+    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-caption { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
     .new-chat {
-      border: 1px solid #363b46; color: #f0f1f5; background: #20242c;
-      border-radius: 10px; padding: 11px 12px; text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .new-chat:hover, .quick:hover { background: #282d37; }
-    .side-label { margin: 28px 8px 10px; color: #868d9b; font-size: 11px; text-transform: uppercase; letter-spacing: .09em; }
-    .privacy-card { margin-top: auto; padding: 13px; border: 1px solid #2c333b; border-radius: 12px; color: #aab1be; font-size: 12px; line-height: 1.5; }
-    .privacy-card strong { display: block; color: #d7dbe3; margin-bottom: 5px; }
-    main { min-width: 0; display: flex; flex-direction: column; height: 100vh; }
+    .new-chat:hover { background: var(--bg-hover); border-color: var(--accent); }
+    .side-section-title {
+      margin: 6px 4px 2px;
+      color: var(--text-soft);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .routine-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .routine-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .routine-item:hover { border-color: var(--accent); background: var(--bg-hover); }
+    .routine-run {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+    .routine-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .routine-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35;
+    }
+    .routine-del {
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      padding: 2px 5px;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .routine-del:hover { color: var(--red); background: var(--red-soft); }
+    .privacy-card {
+      margin-top: auto;
+      padding: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .privacy-card strong {
+      display: block;
+      color: var(--green);
+      margin-bottom: 4px;
+      font-size: 12.5px;
+    }
+
+    /* Main Column */
+    main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
     header {
-      height: 74px; padding: 0 28px; display: flex; align-items: center;
-      border-bottom: 1px solid #252932; gap: 14px;
+      min-height: 68px;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(14, 17, 23, 0.88);
+      backdrop-filter: blur(8px);
     }
-    .heading { flex: 1; }
-    .heading h1 { font-size: 16px; margin: 0; }
-    .heading p { color: #8f97a6; font-size: 12px; margin: 4px 0 0; }
-    .status { display: flex; align-items: center; gap: 8px; color: #aeb5c0; font-size: 12px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #e3aa55; }
-    .dot.ready { background: #55c99b; }
-    .quiet-button { background: transparent; color: #aeb5c0; border: 1px solid #363b46; border-radius: 8px; padding: 8px 11px; }
-    .quiet-button:hover { color: #fff; border-color: #747d8d; }
-    .setup { display: none; padding: 12px 28px; background: #191d25; border-bottom: 1px solid #303541; color: #c4cad4; font-size: 13px; }
+    .heading { flex: 1; min-width: 180px; }
+    .heading h1 { font-size: 16px; margin: 0; font-weight: 700; }
+    .heading p { color: var(--text-muted); font-size: 12px; margin: 3px 0 0; }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--text);
+      outline: none;
+    }
+    .pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .pill-toggle.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 5px 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+    .runtime-chip {
+      color: #b7adff;
+      border: 1px solid #39334f;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 8px rgba(240, 180, 76, 0.5);
+    }
+    .dot.ready {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(62, 207, 142, 0.5);
+    }
+    .quiet-button {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      transition: all 0.15s ease;
+    }
+    .quiet-button:hover:not(:disabled) { color: #fff; border-color: #74829c; background: var(--bg-card); }
+    .quiet-button:disabled { opacity: 0.45; cursor: default; }
+
+    /* Setup Banner */
+    .setup {
+      display: none;
+      padding: 12px 24px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+    }
     .setup.show { display: block; }
-    .setup-row { display: flex; gap: 12px; align-items: center; }
-    progress { width: 180px; height: 8px; accent-color: #8274ff; }
+    .setup-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; max-width: 880px; margin: 0 auto; }
+    progress { flex: 1; min-width: 160px; max-width: 260px; height: 8px; accent-color: var(--accent); }
     .retry { display: none; }
-    .chat { flex: 1; overflow-y: auto; padding: 28px max(24px, calc((100% - 850px) / 2)); }
-    .welcome { max-width: 720px; margin: 10vh auto 0; text-align: center; }
-    .welcome h2 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.03em; margin: 0 0 12px; }
-    .welcome p { color: #9aa2b1; margin: 0 auto; max-width: 570px; line-height: 1.6; }
-    .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 30px auto; max-width: 620px; text-align: left; }
-    .quick { background: #191c23; border: 1px solid #303541; border-radius: 12px; color: #dfe2e9; padding: 14px; }
-    .quick span { display: block; color: #8f97a6; font-size: 12px; margin-top: 6px; }
-    .message { display: flex; gap: 12px; max-width: 850px; margin: 0 auto 22px; align-items: flex-start; }
-    .avatar { flex: 0 0 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: #282d37; color: #b7adff; font-size: 12px; font-weight: 700; }
-    .message.user .avatar { background: #334558; color: #a9d7ff; }
-    .message-content { min-width: 0; flex: 1; }
-    .message-name { font-size: 12px; color: #9299a8; margin: 1px 0 7px; }
-    .message-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; color: #e1e4eb; }
-    .message.error .message-text { color: #ff9a9a; }
-    .approval { margin: 12px 0; padding: 14px; border: 1px solid #705f37; background: #29251a; border-radius: 12px; }
-    .approval-title { color: #f3d48b; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-    .approval-text { white-space: pre-wrap; overflow-wrap: anywhere; color: #d6d0bf; font-size: 13px; line-height: 1.5; }
-    .approval-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+    /* Chat Area */
+    .chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 26px max(22px, calc((100% - 880px) / 2));
+    }
+    .welcome {
+      max-width: 780px;
+      margin: 4vh auto 0;
+      text-align: center;
+    }
+    .welcome-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .welcome h2 {
+      font-size: clamp(26px, 3.8vw, 36px);
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+    }
+    .welcome p {
+      color: var(--text-muted);
+      margin: 0 auto;
+      max-width: 600px;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 28px auto 14px;
+      max-width: 700px;
+      text-align: left;
+    }
+    .quick {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .quick:hover {
+      background: var(--bg-card);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .quick-title {
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quick span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    /* Messages */
+    .message {
+      display: flex;
+      gap: 12px;
+      max-width: 880px;
+      margin: 0 auto 20px;
+      align-items: flex-start;
+    }
+    .avatar {
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: #b7b1ff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .message.user .avatar {
+      background: #23384d;
+      color: #9dd1ff;
+    }
+    .message-content {
+      min-width: 0;
+      flex: 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+    }
+    .message.user .message-content {
+      background: #172130;
+      border-color: #27374d;
+    }
+    .message-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .message-text {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.62;
+      color: var(--text);
+      font-size: 14.5px;
+    }
+    .message.error .message-text { color: #ff9fa8; }
+
+    /* Live Preview Thumbnail Card */
+    .preview-card {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .preview-card img {
+      width: 240px;
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .preview-steps {
+      flex: 1;
+      min-width: 200px;
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    .preview-steps strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 12.5px;
+    }
+
+    /* Approval Card */
+    .approval {
+      padding: 14px;
+      border: 1px solid #755b2b;
+      background: var(--amber-soft);
+      border-radius: 12px;
+    }
+    .approval-title {
+      color: #ffd584;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .approval-text {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #f3ead6;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .approval-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
     .approve, .cancel, .send {
-      border: 0; border-radius: 9px; padding: 10px 15px; font-weight: 650;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 650;
+      transition: background 0.15s ease, opacity 0.15s ease;
     }
-    .approve, .send { color: #fff; background: #6d5ef2; }
-    .approve:hover, .send:hover { background: #7e70ff; }
-    .mic { color: #d3d7df; background: #303541; border: 0; border-radius: 9px; padding: 10px 12px; height: 40px; }
-    .mic:hover { background: #424856; }
-    .mic.recording { color: #fff; background: #a74451; }
-    .cancel { color: #d4d7de; background: #383b42; }
-    .cancel:hover { background: #484c55; }
-    .copy { margin-top: 10px; border: 1px solid #3c424e; border-radius: 8px; padding: 7px 10px; background: transparent; color: #c9cde0; }
-    .composer-wrap { border-top: 1px solid #252932; padding: 16px 24px 12px; background: #121419; }
-    .composer { max-width: 850px; margin: 0 auto; }
-    .composer-tools { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    select, input {
-      background: #1b1f26; color: #e5e7ed; border: 1px solid #363b46; border-radius: 8px;
-      padding: 8px 10px; outline: none;
+    .approve, .send { color: #fff; background: var(--accent); }
+    .approve:hover:not(:disabled), .send:hover:not(:disabled) { background: var(--accent-hover); }
+    .cancel { color: var(--text); background: #313847; }
+    .cancel:hover:not(:disabled) { background: #3f485b; }
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
     }
-    select:focus, input:focus, textarea:focus { border-color: #7466fb; }
-    .workspace-path { display: none; flex: 1; min-width: 100px; }
-    .workspace-path.show { display: block; }
-    .context-panel {
+    .action-chip {
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 11px;
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12.5px;
+    }
+    .action-chip:hover { border-color: var(--accent); background: var(--bg-hover); }
+
+    /* Composer */
+    .composer-wrap {
+      border-top: 1px solid var(--border);
+      padding: 14px 22px 12px;
+      background: var(--bg-elevated);
+    }
+    .composer { max-width: 880px; margin: 0 auto; }
+
+    .mode-tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .mode-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 550;
+      transition: all 0.15s ease;
+    }
+    .mode-tab:hover { color: var(--text); border-color: var(--border-strong); }
+    .mode-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 650;
+    }
+
+    .context-bar {
       display: none;
       align-items: center;
       gap: 10px;
-      margin: 0 0 10px;
-      padding: 10px;
-      border: 1px solid #303541;
-      border-radius: 10px;
-      background: #191c23;
-      color: #aab1be;
-      font-size: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-card);
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
-    .context-panel.show { display: flex; }
-    .context-panel select { min-width: 170px; }
-    .context-panel span { flex: 1; }
-    .browser-note { flex-basis: 100%; color: #858d9b; }
-    .input-box { display: flex; gap: 10px; align-items: flex-end; background: #1b1f26; border: 1px solid #363b46; border-radius: 14px; padding: 10px; }
-    textarea { flex: 1; min-height: 48px; max-height: 180px; resize: vertical; background: transparent; color: #f0f1f5; border: 0; outline: 0; padding: 8px; line-height: 1.5; }
-    textarea::placeholder { color: #777f8d; }
-    .send { min-width: 76px; height: 40px; }
-    .send:disabled, .approve:disabled, .cancel:disabled { opacity: .5; cursor: default; }
-    .hint { max-width: 850px; margin: 8px auto 0; color: #777f8d; font-size: 11px; text-align: center; }
-    @media (max-width: 760px) {
+    .context-bar.show { display: flex; }
+    select, input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 7px 10px;
+      outline: none;
+      font-size: 13px;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+    #appSelect { max-width: 240px; }
+    .folder-input { flex: 1; min-width: 200px; }
+    .browser-guide {
+      flex-basis: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(109, 99, 255, 0.08);
+      border: 1px solid rgba(109, 99, 255, 0.25);
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .app-recommendations {
+      display: none;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .app-recommendations.show { display: block; }
+    .app-recommendations-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .suggestion-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .suggestion {
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      color: var(--text);
+      background: var(--bg);
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+    .suggestion:hover { border-color: var(--accent); background: var(--bg-hover); }
+
+    .input-box {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 9px 10px;
+    }
+    .input-box:focus-within { border-color: var(--accent); }
+    textarea {
+      flex: 1;
+      min-height: 46px;
+      max-height: 170px;
+      resize: vertical;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      padding: 8px 6px;
+      line-height: 1.5;
+      font-size: 14.5px;
+    }
+    textarea::placeholder { color: var(--text-soft); }
+    .mic {
+      color: var(--text);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0 13px;
+      height: 40px;
+      font-size: 13px;
+    }
+    .mic:hover:not(:disabled) { background: var(--bg-hover); }
+    .mic.recording {
+      color: #fff;
+      background: #b83b4d;
+      border-color: #d95367;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .send { min-width: 82px; height: 40px; }
+    .send:disabled, .approve:disabled, .cancel:disabled, .mic:disabled { opacity: 0.45; cursor: default; }
+    .hint {
+      margin-top: 7px;
+      color: var(--text-soft);
+      font-size: 11.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .save-task-btn {
+      background: transparent;
+      border: 0;
+      color: #9e96ff;
+      font-size: 12px;
+      padding: 2px 4px;
+    }
+    .save-task-btn:hover { text-decoration: underline; }
+
+    @media (max-width: 840px) {
       .layout { grid-template-columns: 1fr; }
       aside { display: none; }
       main { height: 100dvh; }
-      header { padding: 0 16px; }
-      .chat { padding: 18px 14px; }
-      .composer-wrap { padding: 12px; }
+      header { padding: 10px 14px; }
+      .chat { padding: 16px 14px; }
+      .composer-wrap { padding: 10px 12px; }
       .quick-grid { grid-template-columns: 1fr; }
-      .status { display: none; }
-      progress { width: 100px; }
-      .context-panel { align-items: stretch; flex-wrap: wrap; }
-      .context-panel select { flex: 1; }
+      .runtime-chip { display: none; }
     }
   </style>
 </head>
@@ -138,96 +663,214 @@
   <div class="layout">
     <aside>
       <div class="brand">
-        <div class="brand-mark">A</div>
-        <div><div class="brand-name">Offline AI Assistant</div><div class="brand-caption">Your local desktop agent</div></div>
+        <div class="brand-mark">AI</div>
+        <div>
+          <div class="brand-name">Desktop AI</div>
+          <div class="brand-caption">Offline AI Assistant</div>
+        </div>
       </div>
-      <button class="new-chat" id="newChat">＋ &nbsp; New conversation</button>
-      <div class="side-label">About this assistant</div>
+
+      <button class="new-chat" id="newChat">＋ &nbsp; New Task</button>
+
+      <div class="side-section-title">
+        <span>Quick Tasks (1-Click)</span>
+      </div>
+      <div class="routine-list" id="routineList"></div>
+
+      <div class="side-section-title">
+        <span>Taught Routines</span>
+      </div>
+      <div class="routine-list" id="taughtList"></div>
+
       <div class="privacy-card">
-        <strong>Runs on your PC</strong>
-        Prompts, screenshots, and shared tab content are processed locally. Chat history stays in this browser profile; use New conversation to clear it.
+        <strong>100% Private on Your PC</strong>
+        Nothing is sent to the cloud.
+        <br><br>
+        <strong>Emergency Stop:</strong> Move your mouse to the top-left corner of the screen at any time to stop automation immediately.
       </div>
     </aside>
+
     <main>
       <header>
-        <div class="heading"><h1>Assistant</h1><p>Tell your computer what you want done.</p></div>
-        <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Starting local model…</span></div>
-        <button class="quiet-button" id="quitButton" title="Stop the local assistant">Quit</button>
+        <div class="heading">
+          <h1>Your Personal Desktop Assistant</h1>
+          <p>Tell me what you want done in plain English — I'll handle the steps.</p>
+        </div>
+        <div class="header-controls">
+          <select id="safetyMode" class="pill-select" title="Choose how carefully desktop actions run">
+            <option value="ask">Ask before each step (Recommended)</option>
+            <option value="safe_auto">Auto-run safe steps</option>
+          </select>
+          <button id="voiceReplyToggle" class="pill-toggle" type="button" title="Read replies out loud">🔊 Voice Reply: Off</button>
+          <div class="runtime-chip" id="runtimeChip" title="Local AI running on your PC">LOCAL · CPU</div>
+          <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Starting up…</span></div>
+          <button class="quiet-button" id="quitButton" title="Close the assistant">Quit</button>
+        </div>
       </header>
+
       <section class="setup" id="setup">
-        <div class="setup-row"><span id="setupText">Preparing local AI models…</span><progress id="progress" max="100" value="0"></progress><button class="quiet-button retry" id="retryButton">Retry</button></div>
+        <div class="setup-row">
+          <span id="setupText">Preparing your private AI assistant…</span>
+          <progress id="progress" max="100" value="0"></progress>
+          <button class="quiet-button retry" id="retryButton">Retry</button>
+        </div>
       </section>
+
       <section class="chat" id="chat">
         <div class="welcome" id="welcome">
-          <h2>What can I help you do?</h2>
-          <p>Ask for a desktop task, work on a project folder, or draft text. Desktop actions use local screen understanding and remain experimental. Share a Chrome tab with the companion extension before asking about it.</p>
+          <div class="welcome-badge">Private · Offline · No Coding Needed</div>
+          <h2>What can I do for you today?</h2>
+          <p>Type a request, click <strong>Speak</strong> to talk, or pick any ready-made task below. When controlling your PC, I show you each step so you stay in control.</p>
           <div class="quick-grid">
-            <button class="quick" data-mode="workspace" data-prompt="Review this project and create a clear README with setup and usage instructions.">Create project documentation<span>Use a selected project folder</span></button>
-            <button class="quick" data-mode="workspace" data-prompt="Inspect this project for the bug I describe and propose a fix. Run the relevant tests only after asking me.">Debug a project issue<span>Review files; approve commands</span></button>
-            <button class="quick" data-mode="desktop" data-prompt="Help me complete a task in the application I have open.">Try desktop automation<span>Experimental · review confirmations</span></button>
-            <button class="quick" data-mode="draft" data-prompt="Draft a polite email about rescheduling a meeting.">Write a message<span>Generate a draft for review</span></button>
-            <button class="quick" data-mode="browser" data-prompt="Summarize this page and list the most important details.">Analyze a Chrome tab<span>Share the tab with the extension first</span></button>
+            <button class="quick" data-mode="desktop" data-prompt="Open Notepad and type a clean Today's To-Do List with 3 items: Check emails, Review documents, Call team.">
+              <div class="quick-title">🖥️ Control an App</div>
+              <span>Open Notepad, Calculator, or another app and do a task on screen</span>
+            </button>
+            <button class="quick" data-mode="draft" data-prompt="Write a polite, clear email asking to reschedule tomorrow's meeting.">
+              <div class="quick-title">✍️ Write an Email or Note</div>
+              <span>Create text you can copy or type straight into your open app</span>
+            </button>
+            <button class="quick" data-mode="workspace" data-prompt="Review the files in this folder and create a simple README.md explaining what each file is for.">
+              <div class="quick-title">📁 Organize or Explain a Folder</div>
+              <span>Choose any folder on your PC — no typing paths needed</span>
+            </button>
+            <button class="quick" data-mode="browser" data-prompt="Summarize this webpage in simple bullet points.">
+              <div class="quick-title">🌐 Summarize a Webpage</div>
+              <span>Understand an article or page you share from Chrome</span>
+            </button>
           </div>
         </div>
       </section>
+
       <div class="composer-wrap">
         <div class="composer">
-          <div class="composer-tools">
-            <select id="mode" aria-label="Task type">
-              <option value="desktop">Desktop task</option>
-              <option value="workspace">Project folder</option>
-              <option value="draft">Write a draft</option>
-              <option value="browser">Selected Chrome tab</option>
+          <div class="mode-tabs" role="tablist" aria-label="Task mode">
+            <button class="mode-tab active" data-mode="auto" type="button">✨ Smart Auto</button>
+            <button class="mode-tab" data-mode="desktop" type="button">🖥️ Control My PC</button>
+            <button class="mode-tab" data-mode="draft" type="button">✍️ Write Text</button>
+            <button class="mode-tab" data-mode="workspace" type="button">📁 My Files</button>
+            <button class="mode-tab" data-mode="browser" type="button">🌐 Webpage</button>
+          </div>
+
+          <div class="context-bar show" id="appBar">
+            <span>Target app:</span>
+            <select id="appSelect" aria-label="Choose an app to open or focus">
+              <option value="">Any open app / auto-detect…</option>
             </select>
-            <input id="workspace" class="workspace-path" type="text" placeholder="Project folder path (for example C:\Projects\app)" aria-label="Project folder path">
+            <span id="appFeedback">Pick an app or just say "Open Notepad..." in your message.</span>
           </div>
-          <div class="workflow-tools context-panel" id="workflowTools">
-            <select id="workflowSelect" aria-label="Saved workflow">
-              <option value="">No workflow selected</option>
+
+          <div class="app-recommendations" id="appRecommendations">
+            <div class="app-recommendations-head">
+              <strong id="recommendationTitle">Quick ideas for this app</strong>
+              <span id="recommendationHint"></span>
+            </div>
+            <div class="suggestion-list" id="suggestionList"></div>
+          </div>
+
+          <div class="context-bar" id="workflowBar">
+            <span>Teach by showing:</span>
+            <select id="workflowSelect" aria-label="Saved routine">
+              <option value="">No taught routine selected</option>
             </select>
-            <button class="quiet-button" id="workflowButton" type="button">Record workflow</button>
-            <span id="workflowStatus">Record manually; avoid passwords and private data.</span>
+            <button class="quiet-button" id="workflowButton" type="button">⏺ Teach Me (Record)</button>
+            <button class="quiet-button" id="renameWorkflowBtn" type="button">Rename</button>
+            <button class="quiet-button" id="deleteWorkflowBtn" type="button">Delete</button>
+            <span id="workflowStatus">Show me once and I'll learn the steps. Avoid passwords.</span>
           </div>
-          <div class="browser-tools context-panel" id="browserTools">
-            <span id="browserStatus">No Chrome tab attached. Use the companion extension to share one.</span>
-            <button class="quiet-button" id="forgetBrowser" type="button">Forget tab</button>
-            <small class="browser-note">The assistant reads the shared tab's visible text only; it cannot click or navigate Chrome.</small>
+
+          <div class="context-bar" id="workspaceBar">
+            <button class="quiet-button" id="browseFolderBtn" type="button">📁 Choose Folder…</button>
+            <input id="workspace" class="folder-input" type="text" placeholder="Click 'Choose Folder…' or paste a folder path" aria-label="Folder path">
           </div>
+
+          <div class="context-bar" id="browserBar">
+            <span id="browserStatus">No Chrome tab shared yet.</span>
+            <button class="quiet-button" id="forgetBrowser" type="button">Forget Tab</button>
+            <div class="browser-guide" id="browserGuide">
+              <strong>How to share a webpage from Chrome:</strong> 1) Open Chrome Extensions (<code>chrome://extensions</code>) → turn on <em>Developer mode</em> → click <em>Load unpacked</em> and select the <code>chrome_extension</code> folder once. 2) On any webpage, click the extension icon and press <strong>Share this tab</strong>.
+            </div>
+          </div>
+
           <div class="input-box">
             <textarea id="prompt" rows="2" placeholder="Message your assistant…" aria-label="Your task"></textarea>
-            <button class="mic" id="micButton" type="button" disabled title="Record a voice request">Speak</button>
+            <button class="mic" id="micButton" type="button" disabled title="Speak your request">🎤 Speak</button>
             <button class="send" id="sendButton" disabled>Send</button>
+            <button class="quiet-button" id="stopGeneration" type="button" disabled>⏹ Stop</button>
           </div>
-          <div class="hint">Enter to send · Shift+Enter for a new line · Commands require your approval</div>
+          <div class="hint">
+            <span>Enter to send · Shift+Enter for new line</span>
+            <button class="save-task-btn" id="saveQuickTaskBtn" type="button">＋ Save typed text as a 1-click Quick Task</button>
+          </div>
         </div>
       </div>
     </main>
   </div>
+
   <script>
     const chat = document.getElementById("chat");
     const welcome = document.getElementById("welcome");
     const promptInput = document.getElementById("prompt");
-    const modeSelect = document.getElementById("mode");
-    const workspaceInput = document.getElementById("workspace");
-    const workflowTools = document.getElementById("workflowTools");
+    const safetyModeSelect = document.getElementById("safetyMode");
+    const voiceReplyToggle = document.getElementById("voiceReplyToggle");
+    const appSelect = document.getElementById("appSelect");
+    const appBar = document.getElementById("appBar");
+    const appFeedback = document.getElementById("appFeedback");
+    const appRecommendations = document.getElementById("appRecommendations");
+    const suggestionList = document.getElementById("suggestionList");
+    const workflowBar = document.getElementById("workflowBar");
     const workflowSelect = document.getElementById("workflowSelect");
     const workflowButton = document.getElementById("workflowButton");
+    const renameWorkflowBtn = document.getElementById("renameWorkflowBtn");
+    const deleteWorkflowBtn = document.getElementById("deleteWorkflowBtn");
     const workflowStatus = document.getElementById("workflowStatus");
-    const browserTools = document.getElementById("browserTools");
+    const workspaceBar = document.getElementById("workspaceBar");
+    const browseFolderBtn = document.getElementById("browseFolderBtn");
+    const workspaceInput = document.getElementById("workspace");
+    const browserBar = document.getElementById("browserBar");
     const browserStatus = document.getElementById("browserStatus");
+    const browserGuide = document.getElementById("browserGuide");
     const forgetBrowser = document.getElementById("forgetBrowser");
+    const routineList = document.getElementById("routineList");
+    const taughtList = document.getElementById("taughtList");
     const sendButton = document.getElementById("sendButton");
-    const historyKey = "offline-ai-chat-v1";
+    const stopGeneration = document.getElementById("stopGeneration");
+    const saveQuickTaskBtn = document.getElementById("saveQuickTaskBtn");
+    const modeTabs = [...document.querySelectorAll(".mode-tab")];
+
+    const historyKey = "offline-ai-chat-v2";
+    let currentMode = "auto";
     let activeTask = null;
     let lastEventId = 0;
     let statusMessage = null;
     let busy = false;
+    let speakReply = false;
     let recorder = null;
     let microphoneStream = null;
     let recordingTimer = null;
     let workflowRecording = false;
+    let selectedApp = null;
+    let installedAppsAvailable = false;
 
     function scrollDown() { chat.scrollTop = chat.scrollHeight; }
+
+    function setMode(mode) {
+      currentMode = mode;
+      modeTabs.forEach(tab => tab.classList.toggle("active", tab.dataset.mode === mode));
+      appBar.classList.toggle("show", mode === "auto" || mode === "desktop");
+      workflowBar.classList.toggle("show", mode === "desktop");
+      workspaceBar.classList.toggle("show", mode === "workspace");
+      browserBar.classList.toggle("show", mode === "browser");
+      const placeholders = {
+        auto: "Tell me what you need (e.g., 'Open Notepad and write a shopping list' or 'Draft an email')…",
+        desktop: "What should I do on your screen? (e.g., 'Open Calculator and multiply 45 by 12')…",
+        draft: "What should I write for you? (e.g., 'Write a friendly thank-you message')…",
+        workspace: "What should I do in your chosen folder? (e.g., 'Create a clear summary of these files')…",
+        browser: "Ask anything about the webpage you shared from Chrome…"
+      };
+      promptInput.placeholder = placeholders[mode] || "Message your assistant…";
+    }
+
     function addMessage(role, text, error = false) {
       welcome.hidden = true;
       const row = document.createElement("article");
@@ -239,7 +882,7 @@
       content.className = "message-content";
       const name = document.createElement("div");
       name.className = "message-name";
-      name.textContent = role === "user" ? "You" : "Offline AI Assistant";
+      name.textContent = role === "user" ? "You" : "Desktop AI";
       const body = document.createElement("div");
       body.className = "message-text";
       body.textContent = text;
@@ -250,12 +893,32 @@
       scrollDown();
       return body;
     }
+
+    function addPreview(imageUrl, summaryText) {
+      welcome.hidden = true;
+      const container = statusMessage ? statusMessage.parentElement : addMessage("assistant", "Looking at your screen…").parentElement;
+      const card = document.createElement("div");
+      card.className = "preview-card";
+      const img = document.createElement("img");
+      img.src = imageUrl;
+      img.alt = "Current screen preview";
+      const steps = document.createElement("div");
+      steps.className = "preview-steps";
+      const heading = document.createElement("strong");
+      heading.textContent = "Planned next action:";
+      const details = document.createTextNode(summaryText);
+      steps.append(heading, details);
+      card.append(img, steps);
+      container.append(card);
+      scrollDown();
+    }
+
     function addApproval(taskId, event) {
       const wrapper = document.createElement("div");
       wrapper.className = "approval";
       const title = document.createElement("div");
       title.className = "approval-title";
-      title.textContent = "Approval required";
+      title.textContent = "Your OK Needed";
       const details = document.createElement("div");
       details.className = "approval-text";
       details.textContent = event.text;
@@ -263,10 +926,10 @@
       actions.className = "approval-actions";
       const approve = document.createElement("button");
       approve.className = "approve";
-      approve.textContent = "Approve";
+      approve.textContent = "Yes, Run This";
       const cancel = document.createElement("button");
       cancel.className = "cancel";
-      cancel.textContent = "Decline";
+      cancel.textContent = "No, Stop";
       async function answer(value) {
         approve.disabled = cancel.disabled = true;
         try {
@@ -275,7 +938,7 @@
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({task_id: taskId, approval_id: event.approval_id, approved: value})
           });
-          title.textContent = value ? "Approved" : "Declined";
+          title.textContent = value ? "✓ Approved — running now" : "Paused by you";
         } catch (_error) {
           title.textContent = "Could not send your decision";
         }
@@ -296,42 +959,292 @@
       chat.append(row);
       scrollDown();
     }
-    function addResult(text, mode) {
-      const body = addMessage("assistant", text);
-      if (mode === "draft") {
-        const copy = document.createElement("button");
-        copy.className = "copy";
-        copy.textContent = "Copy draft";
-        copy.addEventListener("click", async () => {
-          await navigator.clipboard.writeText(text);
-          copy.textContent = "Copied";
+
+    function addResult(text, resolvedMode) {
+      let body;
+      if (statusMessage) {
+        statusMessage.textContent = text;
+        body = statusMessage;
+      } else {
+        body = addMessage("assistant", text);
+      }
+      const bar = document.createElement("div");
+      bar.className = "result-actions";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.className = "action-chip";
+      copyBtn.type = "button";
+      copyBtn.textContent = "📋 Copy";
+      copyBtn.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "✓ Copied";
+      });
+      bar.append(copyBtn);
+
+      if (resolvedMode === "draft" || resolvedMode === "browser") {
+        const insertBtn = document.createElement("button");
+        insertBtn.className = "action-chip";
+        insertBtn.type = "button";
+        insertBtn.textContent = selectedApp ? `⌨️ Type into ${selectedApp.name}` : "⌨️ Type into Open App";
+        insertBtn.addEventListener("click", async () => {
+          insertBtn.disabled = true;
+          insertBtn.textContent = selectedApp ? `Typing into ${selectedApp.name}…` : "Click target window (2.5s)…";
+          try {
+            const resp = await fetch("/api/draft/insert", {
+              method: "POST",
+              headers: {"Content-Type": "application/json"},
+              body: JSON.stringify({text})
+            });
+            const res = await resp.json();
+            if (!resp.ok) throw new Error(res.error || "Could not insert text.");
+            insertBtn.textContent = "✓ Typed into app";
+          } catch (err) {
+            insertBtn.textContent = err.message;
+          } finally {
+            setTimeout(() => {
+              insertBtn.disabled = false;
+              insertBtn.textContent = selectedApp ? `⌨️ Type into ${selectedApp.name}` : "⌨️ Type into Open App";
+            }, 2500);
+          }
         });
-        body.after(copy);
+        bar.append(insertBtn);
+      }
+
+      const readBtn = document.createElement("button");
+      readBtn.className = "action-chip";
+      readBtn.type = "button";
+      readBtn.textContent = "🔊 Read Aloud";
+      readBtn.addEventListener("click", async () => {
+        await fetch("/api/speak", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({text})
+        });
+      });
+      bar.append(readBtn);
+
+      body.after(bar);
+      saveHistory();
+      scrollDown();
+    }
+
+    async function loadRoutines() {
+      try {
+        const response = await fetch("/api/routines");
+        const result = await response.json();
+        if (!response.ok) return;
+        routineList.replaceChildren();
+        result.routines.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "routine-item";
+          const btn = document.createElement("button");
+          btn.className = "routine-run";
+          btn.type = "button";
+          const title = document.createElement("span");
+          title.className = "routine-title";
+          title.textContent = item.title;
+          const desc = document.createElement("span");
+          desc.className = "routine-desc";
+          desc.textContent = item.description || item.prompt;
+          btn.append(title, desc);
+          btn.addEventListener("click", () => {
+            setMode(item.mode || "auto");
+            promptInput.value = item.prompt;
+            promptInput.focus();
+          });
+          card.append(btn);
+          if (!item.builtin) {
+            const del = document.createElement("button");
+            del.className = "routine-del";
+            del.type = "button";
+            del.title = "Delete quick task";
+            del.textContent = "×";
+            del.addEventListener("click", async () => {
+              await fetch("/api/routines/delete", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({id: item.id})
+              });
+              loadRoutines();
+            });
+            card.append(del);
+          }
+          routineList.append(card);
+        });
+      } catch (_error) {}
+    }
+
+    async function saveCurrentAsRoutine() {
+      const prompt = promptInput.value.trim();
+      if (!prompt) {
+        alert("Type a task in the message box first, then click Save Quick Task.");
+        promptInput.focus();
+        return;
+      }
+      const title = window.prompt("Give this Quick Task a short friendly name:", prompt.slice(0, 32));
+      if (!title || !title.trim()) return;
+      try {
+        const resp = await fetch("/api/routines", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({title: title.trim(), prompt, mode: currentMode})
+        });
+        const res = await resp.json();
+        if (!resp.ok) throw new Error(res.error || "Could not save quick task.");
+        loadRoutines();
+      } catch (err) {
+        alert(err.message);
       }
     }
+
+    async function loadInstalledApps() {
+      try {
+        const response = await fetch("/api/apps");
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not load apps.");
+        appSelect.replaceChildren(new Option("Any open app / auto-detect…", ""));
+        result.apps.forEach(app => appSelect.add(new Option(app.name, app.id)));
+        installedAppsAvailable = result.apps.length > 0;
+        if (result.selected_app && result.apps.some(app => app.id === result.selected_app.id)) {
+          selectedApp = result.selected_app;
+          appSelect.value = selectedApp.id;
+          showAppSuggestions(selectedApp);
+        }
+        if (!result.apps.length) {
+          appSelect.add(new Option("No Start menu apps found", ""));
+          appSelect.disabled = true;
+        }
+      } catch (error) {
+        appFeedback.textContent = error.message;
+        appSelect.disabled = true;
+      }
+    }
+
+    function showAppSuggestions(app) {
+      const name = app.name;
+      const normalized = name.toLowerCase();
+      const isCode = normalized.includes("visual studio code") || normalized === "vs code" || normalized === "code";
+      const isChrome = normalized.includes("chrome");
+      let hint;
+      let suggestions;
+      if (isCode) {
+        hint = "Pick a folder in My Files to edit code, or control the window directly.";
+        suggestions = [
+          ["Explain my project", "Review this project and create a clear README.md.", "workspace"],
+          ["Find a bug", "Inspect this project for this issue: ", "workspace"],
+          ["Do something in the window", `Help me complete this task in ${name}: `, "desktop"]
+        ];
+      } else if (isChrome) {
+        hint = "Share a Chrome tab to summarize it, or automate clicks in Chrome.";
+        suggestions = [
+          ["Summarize shared tab", "Summarize the shared page and list its key points.", "browser"],
+          ["Find info on page", "Find information on this webpage about: ", "browser"],
+          ["Automate in Chrome", `Help me complete this task in ${name}: `, "desktop"]
+        ];
+      } else {
+        hint = "Click any idea to fill it in:";
+        suggestions = [
+          ["See what's on screen", `Look at ${name} and tell me what's on screen and the next helpful step.`, "desktop"],
+          ["Do a task in this app", `In ${name}, help me: `, "desktop"]
+        ];
+      }
+      document.getElementById("recommendationTitle").textContent = `Ideas for ${name}`;
+      document.getElementById("recommendationHint").textContent = hint;
+      suggestionList.replaceChildren();
+      suggestions.forEach(([label, prompt, mode]) => {
+        const button = document.createElement("button");
+        button.className = "suggestion";
+        button.type = "button";
+        button.textContent = label;
+        button.addEventListener("click", () => {
+          setMode(mode);
+          promptInput.value = prompt;
+          promptInput.focus();
+        });
+        suggestionList.append(button);
+      });
+      appRecommendations.classList.add("show");
+      appFeedback.textContent = `Focused: ${name}`;
+    }
+
+    async function selectInstalledApp() {
+      const appId = appSelect.value;
+      if (!appId) {
+        selectedApp = null;
+        appRecommendations.classList.remove("show");
+        appFeedback.textContent = "Pick an app or just say \"Open Notepad...\" in your message.";
+        try {
+          await fetch("/api/apps/select", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({app_id: ""})
+          });
+        } catch (_error) {}
+        return;
+      }
+      const previousAppId = selectedApp?.id || "";
+      appSelect.disabled = true;
+      appFeedback.textContent = "Opening app…";
+      document.getElementById("runtimeChip").textContent = "LOCAL · CPU · OPENING APP";
+      try {
+        const response = await fetch("/api/apps/select", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({app_id: appId})
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not open app.");
+        selectedApp = {id: appId, name: result.selected};
+        showAppSuggestions(selectedApp);
+        appFeedback.textContent = result.message;
+      } catch (error) {
+        appFeedback.textContent = error.message;
+        appSelect.value = previousAppId;
+      } finally {
+        appSelect.disabled = false;
+        document.getElementById("runtimeChip").textContent = "LOCAL · CPU";
+      }
+    }
+
     async function pollTask(taskId, mode) {
+      let resolvedMode = mode;
       while (activeTask === taskId) {
         try {
           const response = await fetch(`/api/tasks/${taskId}?after=${lastEventId}`);
           const snapshot = await response.json();
           if (!response.ok) throw new Error(snapshot.error || "Could not read task status.");
+          if (snapshot.resolved_mode) resolvedMode = snapshot.resolved_mode;
           for (const event of snapshot.events) {
             lastEventId = Math.max(lastEventId, event.id);
             if (event.kind === "status") {
+              document.getElementById("runtimeChip").textContent = "LOCAL · CPU · WORKING";
               if (!statusMessage) statusMessage = addMessage("assistant", event.text);
               else {
                 statusMessage.textContent = event.text;
                 saveHistory();
               }
               scrollDown();
+            } else if (event.kind === "preview") {
+              addPreview(event.image, event.text);
+            } else if (event.kind === "partial") {
+              if (!statusMessage) statusMessage = addMessage("assistant", "");
+              statusMessage.textContent += event.text;
+              saveHistory();
+              scrollDown();
             } else if (event.kind === "approval") {
               addApproval(taskId, event);
             } else if (event.kind === "result") {
+              addResult(event.text, event.resolved_mode || resolvedMode);
               statusMessage = null;
-              addResult(event.text, mode);
             } else if (event.kind === "error") {
-              statusMessage = null;
-              addMessage("assistant", event.text, true);
+              if (statusMessage) {
+                statusMessage.textContent = event.text;
+                statusMessage.parentElement.parentElement.classList.add("error");
+                saveHistory();
+                statusMessage = null;
+              } else {
+                addMessage("assistant", event.text, true);
+              }
             }
           }
           if (snapshot.done) break;
@@ -339,31 +1252,45 @@
           addMessage("assistant", error.message, true);
           break;
         }
-        await new Promise(resolve => setTimeout(resolve, 700));
+        await new Promise(resolve => setTimeout(resolve, 650));
       }
       activeTask = null;
       busy = false;
       sendButton.disabled = !window.modelsReady;
       sendButton.textContent = "Send";
+      stopGeneration.disabled = true;
+      appSelect.disabled = !installedAppsAvailable;
+      document.getElementById("runtimeChip").textContent = "LOCAL · CPU";
       promptInput.focus();
     }
+
     async function sendTask() {
       const message = promptInput.value.trim();
       if (!message || busy) return;
-      const mode = modeSelect.value;
+      const mode = currentMode;
       const workspace = workspaceInput.value.trim();
       const workflow = workflowSelect.value || null;
       addMessage("user", message);
       promptInput.value = "";
-      statusMessage = addMessage("assistant", "Starting task…");
+      statusMessage = addMessage("assistant", "Thinking…");
       busy = true;
+      appSelect.disabled = true;
       sendButton.disabled = true;
       sendButton.textContent = "Working…";
+      stopGeneration.disabled = false;
       try {
         const response = await fetch("/api/tasks", {
           method: "POST",
           headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({message, mode, workspace, workflow})
+          body: JSON.stringify({
+            message,
+            mode,
+            workspace,
+            workflow,
+            safety_mode: safetyModeSelect.value,
+            speak_reply: speakReply,
+            ...(selectedApp ? {app_id: selectedApp.id} : {})
+          })
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Could not start the task.");
@@ -377,14 +1304,18 @@
         busy = false;
         sendButton.disabled = !window.modelsReady;
         sendButton.textContent = "Send";
+        stopGeneration.disabled = true;
+        appSelect.disabled = !installedAppsAvailable;
+        document.getElementById("runtimeChip").textContent = "LOCAL · CPU";
       }
     }
+
     async function refreshStatus() {
       try {
         const response = await fetch("/api/status");
         const status = await response.json();
         window.modelsReady = status.ready;
-        document.getElementById("statusText").textContent = status.ready ? "Local model ready" : status.status;
+        document.getElementById("statusText").textContent = status.ready ? "Ready" : status.status;
         document.getElementById("statusDot").classList.toggle("ready", status.ready);
         document.getElementById("setup").classList.toggle("show", !status.ready);
         document.getElementById("setupText").textContent = status.error || status.status;
@@ -393,16 +1324,18 @@
         document.getElementById("micButton").disabled = !status.ready;
         const attached = status.browser;
         browserStatus.textContent = attached
-          ? `Attached tab: ${attached.title}${attached.truncated ? " (text shortened)" : ""} · ${attached.url}`
-          : "No Chrome tab attached. Use the companion extension to share one.";
+          ? `Connected tab: ${attached.title}${attached.truncated ? " (shortened)" : ""}`
+          : "No Chrome tab shared yet.";
+        browserGuide.style.display = attached ? "none" : "block";
         forgetBrowser.disabled = !attached;
         refreshWorkflowStatus();
         if (!busy) sendButton.disabled = !status.ready;
       } catch (_error) {
-        document.getElementById("statusText").textContent = "Local service unavailable";
+        document.getElementById("statusText").textContent = "Stopped";
         document.getElementById("statusDot").classList.remove("ready");
       }
     }
+
     async function toggleRecording() {
       const micButton = document.getElementById("micButton");
       if (recorder && recorder.state === "recording") {
@@ -427,9 +1360,9 @@
           clearTimeout(recordingTimer);
           microphoneStream?.getTracks().forEach(track => track.stop());
           microphoneStream = null;
-          micButton.textContent = "Speak";
+          micButton.textContent = "🎤 Speak";
           micButton.classList.remove("recording");
-          document.getElementById("statusText").textContent = "Transcribing speech locally…";
+          document.getElementById("statusText").textContent = "Understanding speech…";
           try {
             const audio = new Blob(chunks, {type: recorder.mimeType || "audio/webm"});
             const response = await fetch("/api/transcribe", {
@@ -438,20 +1371,20 @@
               body: audio
             });
             const result = await response.json();
-            if (!response.ok) throw new Error(result.error || "Speech transcription failed.");
+            if (!response.ok) throw new Error(result.error || "Could not understand audio.");
             promptInput.value = [promptInput.value.trim(), result.text].filter(Boolean).join(" ");
             promptInput.focus();
             sendButton.disabled = !window.modelsReady;
-            document.getElementById("statusText").textContent = "Local model ready";
+            document.getElementById("statusText").textContent = "Ready";
           } catch (error) {
             addMessage("assistant", error.message, true);
-            document.getElementById("statusText").textContent = "Local model ready";
+            document.getElementById("statusText").textContent = "Ready";
           }
         }, {once: true});
         recorder.start();
-        micButton.textContent = "Stop";
+        micButton.textContent = "⏹ Done";
         micButton.classList.add("recording");
-        document.getElementById("statusText").textContent = "Listening… select Stop when finished";
+        document.getElementById("statusText").textContent = "Listening…";
         recordingTimer = setTimeout(() => {
           if (recorder && recorder.state === "recording") recorder.stop();
         }, 60_000);
@@ -461,52 +1394,85 @@
         addMessage("assistant", `Microphone unavailable: ${error.message}`, true);
       }
     }
-    function updateMode() {
-      workspaceInput.classList.toggle("show", modeSelect.value === "workspace");
-      workflowTools.classList.toggle("show", modeSelect.value === "desktop");
-      browserTools.classList.toggle("show", modeSelect.value === "browser");
-    }
+
     async function refreshWorkflowStatus() {
       try {
         const response = await fetch("/api/workflows");
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Could not load saved workflows.");
+        if (!response.ok) throw new Error(result.error || "Could not load routines.");
         const previous = workflowSelect.value;
-        workflowSelect.replaceChildren(new Option("No workflow selected", ""));
-        result.workflows.forEach(workflow => {
-          workflowSelect.add(new Option(workflow.name, workflow.name));
+        workflowSelect.replaceChildren(new Option("No taught routine selected", ""));
+        taughtList.replaceChildren();
+        result.workflows.forEach(wf => {
+          const id = wf.id || wf.name;
+          const label = wf.label || wf.name;
+          const optText = wf.event_count ? `${label} (${wf.event_count} steps)` : label;
+          workflowSelect.add(new Option(optText, id));
+
+          const card = document.createElement("div");
+          card.className = "routine-item";
+          const btn = document.createElement("button");
+          btn.className = "routine-run";
+          btn.type = "button";
+          const t = document.createElement("span");
+          t.className = "routine-title";
+          t.textContent = label;
+          const d = document.createElement("span");
+          d.className = "routine-desc";
+          d.textContent = wf.event_count ? `${wf.event_count} recorded steps · Click to select` : "Recorded routine · Click to select";
+          btn.append(t, d);
+          btn.addEventListener("click", () => {
+            setMode("desktop");
+            workflowSelect.value = id;
+            promptInput.value = `Repeat my taught routine "${label}" on the current screen.`;
+            promptInput.focus();
+          });
+          card.append(btn);
+          taughtList.append(card);
         });
-        workflowSelect.value = result.workflows.some(item => item.name === previous) ? previous : "";
+        if (!result.workflows.length) {
+          const empty = document.createElement("div");
+          empty.style.cssText = "font-size:12px;color:var(--text-soft);padding:4px 6px;";
+          empty.textContent = "No taught routines yet. Switch to Control My PC and click Teach Me.";
+          taughtList.append(empty);
+        }
+        workflowSelect.value = result.workflows.some(item => (item.id || item.name) === previous) ? previous : "";
         workflowRecording = result.recording;
-        workflowButton.textContent = workflowRecording ? "Stop & save" : "Record workflow";
+        workflowButton.textContent = workflowRecording ? "⏹ Stop & Save" : "⏺ Teach Me (Record)";
         workflowSelect.disabled = workflowRecording || busy;
+        renameWorkflowBtn.disabled = !workflowSelect.value || workflowRecording;
+        deleteWorkflowBtn.disabled = !workflowSelect.value || workflowRecording;
         workflowStatus.textContent = result.error
           || (workflowRecording
-            ? `Recording ${result.events_recorded} events. Stop and save when finished.`
-            : "Recording captures keystrokes and click screenshots. Avoid private data.");
+            ? `Recording (${result.events_recorded} steps). Perform your task now, then click Stop & Save.`
+            : "Show me once and I'll learn the steps. Avoid passwords.");
       } catch (error) {
         workflowStatus.textContent = error.message;
       }
     }
+
     async function toggleWorkflowRecording() {
       if (busy) return;
       const stopping = workflowRecording;
       if (!stopping && !window.confirm(
-        "Recording captures keystrokes and small screenshots, including anything private on screen. " +
-        "Use it only in a safe app and avoid passwords or sensitive data. Start recording?"
+        "I will watch your clicks and keys so I can learn this routine. Avoid typing passwords or private info. Ready to start?"
       )) return;
+      let routineName = null;
+      if (stopping) {
+        routineName = window.prompt("Give this routine a friendly name (optional):", "");
+      }
       workflowButton.disabled = true;
       try {
         const response = await fetch(stopping ? "/api/workflows/stop" : "/api/workflows/start", {
           method: "POST",
           headers: {"Content-Type": "application/json"},
-          body: "{}"
+          body: JSON.stringify(routineName ? {name: routineName} : {})
         });
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Workflow recording could not be updated.");
+        if (!response.ok) throw new Error(result.error || "Could not update routine recording.");
         workflowStatus.textContent = stopping
-          ? `Saved workflow ${result.name}.`
-          : "Recording locally. Avoid passwords and private data.";
+          ? "Saved your new routine!"
+          : "Recording now… go do the task, then come back and click Stop & Save.";
       } catch (error) {
         workflowStatus.textContent = error.message;
       } finally {
@@ -514,6 +1480,7 @@
         refreshWorkflowStatus();
       }
     }
+
     function saveHistory() {
       const rows = [...chat.querySelectorAll(".message")].map(row => ({
         role: row.classList.contains("user") ? "user" : "assistant",
@@ -521,6 +1488,7 @@
       })).filter(item => item.text).slice(-60);
       try { localStorage.setItem(historyKey, JSON.stringify(rows)); } catch (_error) {}
     }
+
     function restoreHistory() {
       try {
         const rows = JSON.parse(localStorage.getItem(historyKey) || "[]");
@@ -530,7 +1498,71 @@
         }
       } catch (_error) {}
     }
+
+    modeTabs.forEach(tab => tab.addEventListener("click", () => setMode(tab.dataset.mode)));
+    voiceReplyToggle.addEventListener("click", () => {
+      speakReply = !speakReply;
+      voiceReplyToggle.classList.toggle("active", speakReply);
+      voiceReplyToggle.textContent = speakReply ? "🔊 Voice Reply: On" : "🔊 Voice Reply: Off";
+    });
+    browseFolderBtn.addEventListener("click", async () => {
+      browseFolderBtn.disabled = true;
+      browseFolderBtn.textContent = "Opening folder picker…";
+      try {
+        const resp = await fetch("/api/folders/browse", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: "{}"
+        });
+        const res = await resp.json();
+        if (resp.ok && res.path) {
+          workspaceInput.value = res.path;
+        }
+      } catch (_error) {}
+      finally {
+        browseFolderBtn.disabled = false;
+        browseFolderBtn.textContent = "📁 Choose Folder…";
+      }
+    });
+    renameWorkflowBtn.addEventListener("click", async () => {
+      const id = workflowSelect.value;
+      if (!id) return;
+      const newName = window.prompt("New name for this routine:", "");
+      if (!newName || !newName.trim()) return;
+      await fetch("/api/workflows/rename", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({id, name: newName.trim()})
+      });
+      refreshWorkflowStatus();
+    });
+    deleteWorkflowBtn.addEventListener("click", async () => {
+      const id = workflowSelect.value;
+      if (!id || !window.confirm("Delete this saved routine?")) return;
+      await fetch("/api/workflows/delete", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({id})
+      });
+      workflowSelect.value = "";
+      refreshWorkflowStatus();
+    });
+    workflowSelect.addEventListener("change", () => {
+      renameWorkflowBtn.disabled = !workflowSelect.value || workflowRecording;
+      deleteWorkflowBtn.disabled = !workflowSelect.value || workflowRecording;
+    });
+    saveQuickTaskBtn.addEventListener("click", saveCurrentAsRoutine);
     sendButton.addEventListener("click", sendTask);
+    stopGeneration.addEventListener("click", async () => {
+      stopGeneration.disabled = true;
+      try {
+        await fetch("/api/tasks/cancel", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: "{}"
+        });
+      } catch (_error) {}
+    });
     workflowButton.addEventListener("click", toggleWorkflowRecording);
     forgetBrowser.addEventListener("click", async () => {
       forgetBrowser.disabled = true;
@@ -541,21 +1573,21 @@
           body: "{}"
         });
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Could not forget the attached tab.");
-        browserStatus.textContent = "The attached tab was forgotten.";
+        if (!response.ok) throw new Error(result.error || "Could not forget the tab.");
+        browserStatus.textContent = "Tab disconnected.";
       } catch (error) {
         browserStatus.textContent = error.message;
       }
       refreshStatus();
     });
     document.getElementById("micButton").addEventListener("click", toggleRecording);
+    appSelect.addEventListener("change", selectInstalledApp);
     promptInput.addEventListener("keydown", event => {
       if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
         sendTask();
       }
     });
-    modeSelect.addEventListener("change", updateMode);
     document.getElementById("newChat").addEventListener("click", async () => {
       if (busy) return;
       chat.querySelectorAll(".message").forEach(row => row.remove());
@@ -570,8 +1602,7 @@
       refreshStatus();
     });
     document.querySelectorAll(".quick").forEach(button => button.addEventListener("click", () => {
-      modeSelect.value = button.dataset.mode;
-      updateMode();
+      setMode(button.dataset.mode);
       promptInput.value = button.dataset.prompt;
       promptInput.focus();
     }));
@@ -583,9 +1614,12 @@
       await fetch("/api/shutdown", {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"});
       document.getElementById("statusText").textContent = "Assistant stopped";
     });
+
     restoreHistory();
-    updateMode();
+    setMode("auto");
     refreshStatus();
+    loadInstalledApps();
+    loadRoutines();
     setInterval(refreshStatus, 2500);
   </script>
 </body>
